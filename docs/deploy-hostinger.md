@@ -11,6 +11,15 @@ Hostinger's **Business** web hosting plan runs Node.js web apps, including Next.
 
 The site runs on **Next.js 16.4.6**. The earlier security notice on 16.4.0 (blocker 6 in `docs/launch-checklist.md`) is resolved. `npm audit --omit=dev` reports 0 vulnerabilities, and the build passes on the first attempt. Full results are in section 9.7 of the checklist.
 
+## Why the build uses webpack and a JavaScript config
+
+Hostinger's build servers have an old glibc, so Next.js cannot load its native SWC binary there and falls back to the WASM build of SWC. Turbopack and `next.config.ts` both need the native binary, so on Hostinger the first build failed with `Failed to load next.config.ts`. The repo therefore:
+- uses `next.config.mjs` (plain JavaScript) instead of `next.config.ts`;
+- builds with webpack (`"build": "next build --webpack"`); `next dev` still uses Turbopack;
+- loads Tailwind CSS v4 through `postcss.config.mjs` with `@tailwindcss/postcss`, which both bundlers use.
+
+To reproduce Hostinger's build locally, run `NEXT_TEST_WASM=1 npm run build`.
+
 ## hPanel settings
 
 1. **Add the app.** In hPanel go to **Websites → Add website → Node.js web app**, choose **Import from GitHub**, and authorize Hostinger's GitHub app for `adampifer718-dotcom/calculator-website`.
