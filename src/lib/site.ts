@@ -73,6 +73,14 @@ export const SITE = {
     "Free online calculators for salary, pay, percentages and investment returns. Every result runs in your browser and shows the formula and assumptions behind it.",
 } as const;
 
+/** Default social sharing image (public/og-image.jpg), used for Open Graph and Twitter cards. */
+export const SHARE_IMAGE = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "HourlyToSalaryCalculator.net – free online salary, finance and unit calculators",
+} as const;
+
 /** Absolute URL for a site path ("/" maps to the bare origin). */
 export function absoluteUrl(path: string): string {
   if (path === "/" || path === "") return SITE_URL;

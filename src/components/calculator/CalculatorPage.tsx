@@ -16,7 +16,7 @@ import { LOCALE_INFO } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { categoryText, collectionText } from "@/i18n/taxonomy";
 import { midSentence } from "@/lib/parse";
-import { calculatorJsonLd } from "@/lib/structured-data";
+import { calculatorJsonLd, faqJsonLd, howToJsonLd } from "@/lib/structured-data";
 import { WorkedExamples } from "./WorkedExamples";
 
 const SECTIONS = [
@@ -266,6 +266,10 @@ export async function CalculatorPage({ calculator: localized }: { calculator: Lo
           locale,
         })}
       />
+      {content.howToUse.length > 0 ? (
+        <JsonLd data={howToJsonLd({ name: t("howTo", { name: midSentence(content.shortTitle, locale) }), steps: content.howToUse, locale })} />
+      ) : null}
+      {content.faqs.length > 0 ? <JsonLd data={faqJsonLd(content.faqs)} /> : null}
     </div>
   );
 }

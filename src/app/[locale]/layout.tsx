@@ -12,7 +12,7 @@ import { ALL_CONVERTERS } from "@/converters/specs";
 import { LOCALE_INFO, type Locale } from "@/i18n/config";
 import { converterKey } from "@/i18n/switch";
 import { layoutLocale } from "@/i18n/server";
-import { SITE, SITE_INDEXABLE, SITE_URL } from "@/lib/site";
+import { SHARE_IMAGE, SITE, SITE_INDEXABLE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -44,13 +44,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${SITE.name} – ${t("tagline")}`, template: "%s" },
     description: t("siteDescription"),
     applicationName: SITE.name,
-    openGraph: { type: "website", siteName: SITE.name, locale: LOCALE_INFO[locale].og },
-    twitter: { card: "summary" },
+    openGraph: { type: "website", siteName: SITE.name, locale: LOCALE_INFO[locale].og, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
     formatDetection: { telephone: false },
     // Hostinger's CDN rewrites the Referrer-Policy header, so set the policy in the page too.
     referrer: "strict-origin-when-cross-origin",
     // Vercel preview deployments must never be indexed (their canonicals point to production).
-    ...(SITE_INDEXABLE ? {} : { robots: { index: false, follow: false } }),
+    robots: SITE_INDEXABLE
+      ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }
+      : { index: false, follow: false },
   };
 }
 

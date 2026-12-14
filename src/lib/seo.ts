@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from "@/i18n/config";
 import { languageAlternates, localizePath } from "@/i18n/paths";
-import { SITE } from "./site";
+import { SHARE_IMAGE, SITE } from "./site";
 
 /**
  * Page metadata with a self-referencing canonical URL, matching Open Graph
@@ -38,7 +38,8 @@ export function pageMetadata({
       title,
       description,
       url,
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
   };
 }
