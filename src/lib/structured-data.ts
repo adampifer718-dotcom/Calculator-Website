@@ -54,8 +54,11 @@ function personNode(author: Author) {
     name: author.name,
     url: HOME,
     jobTitle: author.jobTitle,
+    ...(author.image ? { image: absoluteUrl(author.image) } : {}),
     worksFor: { "@id": ORGANIZATION_ID },
-    ...(author.profiles?.length ? { sameAs: author.profiles.map((profile) => profile.url) } : {}),
+    ...(author.profiles?.length || author.profilePage
+      ? { sameAs: [...(author.profilePage ? [author.profilePage] : []), ...(author.profiles ?? []).map((profile) => profile.url)] }
+      : {}),
     ...(author.knowsAbout?.length ? { knowsAbout: author.knowsAbout } : {}),
   };
 }
@@ -101,6 +104,8 @@ export function webPageJsonLd(options: {
   mainEntity?: string;
   /** @id the page is about (the homepage is about the Organization). */
   about?: string;
+  /** Reference the site's authors (the Person nodes in the site graph) as the page's authors. */
+  authors?: boolean;
 }) {
   const ids = pageIds(options.path);
   return {
@@ -116,6 +121,7 @@ export function webPageJsonLd(options: {
     ...(options.breadcrumb ? { breadcrumb: { "@id": ids.breadcrumb } } : {}),
     ...(options.mainEntity ? { mainEntity: { "@id": options.mainEntity } } : {}),
     ...(options.about ? { about: { "@id": options.about } } : {}),
+    ...(options.authors ? { author: AUTHORS.map((author) => ({ "@id": personId(author) })) } : {}),
   };
 }
 

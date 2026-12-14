@@ -725,3 +725,15 @@ New interface strings in the `trust` messages, translated into all eight languag
 - **"Co-founder"**: Urdu "شریک بانی", Arabic "شريك مؤسس", German "Mitgründer", Dutch "Medeoprichter". These are masculine forms, correct for both founders.
 - **"Runs in your browser"**: describes where the calculation happens. It must not be read as "works in any browser".
 - **"Formula and sources shown"**: shown only on pages that list sources. It must not suggest the sources were independently verified (see `docs/launch-checklist.md` section 3).
+
+## Homepage "Meet the people behind the calculators" section (14 December 2026)
+
+New interface strings in the `experts` messages, translated into all eight languages from the English source. Native speakers should check the whole block; points to look at:
+
+- **`bio`** inserts the first names (Muzammal, Ali) in Latin script, including in Arabic and Urdu, where the author box bio spells them in Arabic script. Confirm which the founders prefer. The sentence uses masculine forms ("his brother", "he"; Urdu "ہیں", German "seinem Bruder"), correct for both founders.
+- **`roleSeo`** ("SEO specialist and co-founder") keeps "SEO" untranslated in every language; Arabic adds "تحسين محركات البحث" before it.
+- **`verified`** ("Verified author") is a label meaning these are real, named people with public profiles. It must not read as an official or professional certification.
+- **`trustFormula`** ("Formula shown on every calculator") and **`trustMaintained`** ("Built and maintained by our authors") must not suggest independent review or checking of the results.
+- The expertise pills come from `knowsAbout` in `src/lib/authors.ts` and stay in English (marked `lang="en"`).
+- **`roleStrategist`** ("Paid search and AI search strategist and co-founder") and **`focusMuzammal`** follow Muzammal Hussain's profile at rankbrain.net/about/muzammal-hussain. "Google Ads", "AEO" and "GEO" stay in English; check the local terms for "paid search" and "paid acquisition".
+- **`viewProfile`** ("Full profile on {company}") links to the founders' pages on the Rankbrain site.

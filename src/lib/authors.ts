@@ -23,6 +23,8 @@ export interface Author {
   image?: string;
   /** Main public profile (LinkedIn), linked from the name. */
   url?: string;
+  /** Author page on the company site, linked as "View profile" and listed in sameAs. */
+  profilePage?: string;
   /** Public social profiles, shown as icon links and listed as sameAs in structured data. */
   profiles?: readonly AuthorProfile[];
 }
@@ -36,13 +38,27 @@ export interface AuthorProfile {
 
 export const AUTHOR_COMPANY = "Rankbrain";
 
+// TODO(owner): a personal focus line for Ali Saif, like Muzammal's `experts.focusMuzammal`
+// (taken from rankbrain.net/about/muzammal-hussain). Both cards share `experts.bio`.
 export const AUTHORS: readonly Author[] = [
   {
     id: "muzammal-hussain",
     name: "Muzammal Hussain",
-    jobTitle: "Co-Founder",
+    // Title, focus and topics from https://rankbrain.net/about/muzammal-hussain.
+    jobTitle: "Paid Search & AI Search Strategist and Co-Founder",
+    knowsAbout: [
+      "Google Ads",
+      "Paid Acquisition",
+      "AI Search Optimization",
+      "Answer Engine Optimization",
+      "Generative Engine Optimization",
+      "Meta Ads",
+      "Lead Generation",
+    ],
     initials: "MH",
+    image: "/authors/muzammal-hussain.jpg",
     url: "https://www.linkedin.com/in/muzammalhussain-bd",
+    profilePage: "https://rankbrain.net/about/muzammal-hussain",
     profiles: [{ network: "LinkedIn", url: "https://www.linkedin.com/in/muzammalhussain-bd" }],
   },
   {
@@ -62,7 +78,9 @@ export const AUTHORS: readonly Author[] = [
       "Search Visibility",
     ],
     initials: "AS",
+    image: "/authors/ali-saif.jpg",
     url: "https://www.linkedin.com/in/seo-specialist-ali-saif",
+    profilePage: "https://rankbrain.net/about/ali-saif",
     profiles: [
       { network: "LinkedIn", url: "https://www.linkedin.com/in/seo-specialist-ali-saif" },
       { network: "Facebook", url: "https://www.facebook.com/saifali.seo" },

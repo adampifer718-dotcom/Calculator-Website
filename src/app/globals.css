@@ -165,6 +165,24 @@ html[dir="rtl"] body {
   }
 }
 
+/* Gentle fade-in as an element scrolls into view. Opacity and transform only, so nothing shifts layout;
+   skipped where scroll-driven animations are unsupported or reduced motion is preferred. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

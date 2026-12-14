@@ -8,6 +8,7 @@ import { PAY_CONVERTER_TEXT } from "@/calculators/pay-converter/translations";
 import PayConverter from "@/calculators/pay-converter/widget";
 import { calculatorPath } from "@/calculators/registry";
 import { HomeDirectory, type DirectoryCategory } from "@/components/home/HomeDirectory";
+import { MeetTheExperts } from "@/components/home/MeetTheExperts";
 import { ConversionChart, HowToUse, PayFormulas } from "@/components/home/PayGuide";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { CalculatorCard } from "@/components/ui/CalculatorCard";
@@ -192,6 +193,9 @@ export default async function HomePage() {
         </div>
       </div>
 
+      {/* The people who build the tools, after the main calculator and formula guide. */}
+      <MeetTheExperts />
+
       <section aria-labelledby="popular-heading" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeader kicker={t("popularKicker")} id="popular-heading" title={t("popular")} />
@@ -348,7 +352,7 @@ export default async function HomePage() {
         </ul>
       </section>
       <JsonLd
-        data={webPageJsonLd({ type: "WebPage", path: href("/"), name: tm("homeTitle", { site: SITE.name }), description: tm("siteDescription"), locale, about: ORGANIZATION_ID })}
+        data={webPageJsonLd({ type: "WebPage", path: href("/"), name: tm("homeTitle", { site: SITE.name }), description: tm("siteDescription"), locale, about: ORGANIZATION_ID, authors: true })}
       />
     </>
   );
