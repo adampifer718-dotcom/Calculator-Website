@@ -1,0 +1,65 @@
+name: Push to deploy fork
+
+# Event-driven sync: right after every push to the deploy branch in the
+# original repository (adampifer718-dotcom/Calculator-Website), fast-forward
+# the deploy fork (mikekayne06-stack/Calculator-Website, which Hostinger builds
+# from). Does nothing in the fork itself. The fork's scheduled "Sync fork"
+# workflow stays as a fallback.
+#
+# Needs a repository secret FORK_SYNC_TOKEN in the original repository: a
+# fine-grained personal access token created by the fork's owner, limited to
+# the fork, with "Contents: Read and write" and "Workflows: Read and write"
+# (the second lets it sync commits that change files in .github/workflows).
+# Without the secret the job only prints a notice and succeeds.
+
+on:
+  push:
+    branches: [claude/magical-planck-oou76v]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-to-fork
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'adampifer718-dotcom/Calculator-Website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.FORK_SYNC_TOKEN }}
+      FORK: mikekayne06-stack/Calculator-Website
+      UPSTREAM_OWNER: adampifer718-dotcom
+      BRANCH: claude/magical-planck-oou76v
+    steps:
+      - name: Check the token is set
+        id: token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::FORK_SYNC_TOKEN is not set, so the fork was not synced. The fork's scheduled Sync fork workflow, or a manual Sync fork, will do it."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check the fork has no commits of its own
+        if: steps.token.outputs.present == 'true'
+        run: |
+          ahead=$(gh api "repos/$FORK/compare/$UPSTREAM_OWNER:$BRANCH...$BRANCH" --jq .ahead_by)
+          echo "Fork commits not in upstream: $ahead"
+          if [ "$ahead" != "0" ]; then
+            echo "::error::The fork's $BRANCH has $ahead commit(s) that the original does not. Not syncing, to avoid a merge commit."
+            exit 1
+          fi
+      - name: Fast-forward the fork from upstream
+        if: steps.token.outputs.present == 'true'
+        run: |
+          gh api -X POST "repos/$FORK/merge-upstream" -f branch="$BRANCH" > result.json
+          cat result.json
+          type=$(jq -r .merge_type result.json)
+          if [ "$type" != "fast-forward" ] && [ "$type" != "none" ]; then
+            echo "::error::Unexpected merge type: $type"
+            exit 1
+          fi
