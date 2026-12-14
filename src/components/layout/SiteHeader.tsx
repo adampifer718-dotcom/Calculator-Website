@@ -24,7 +24,7 @@ export async function SiteHeader({ locale, availability }: { locale: Locale; ava
     <header className="sticky top-0 z-40 bg-brand-800 text-white shadow-[0_1px_0_rgb(255_255_255/0.08),0_8px_24px_-16px_rgb(23_40_67/0.6)]">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-2 xl:gap-4">
         <Link href={localizePath(locale, "/")} className="focus-ring-light -ms-1 flex shrink-0 items-center rounded-lg p-1">
-          <Wordmark tone="light" />
+          <Wordmark tone="light" stacked />
         </Link>
         <nav aria-label={t("main")} className="hidden lg:block">
           <ul className="flex items-center gap-0.5 text-sm font-semibold whitespace-nowrap text-white/90">

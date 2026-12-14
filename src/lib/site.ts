@@ -78,7 +78,7 @@ export const SHARE_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "HourlyToSalaryCalculator.net – free online salary, finance and unit calculators",
+  alt: "HourlyToSalaryCalculator.net: turn any hourly rate into yearly pay, with the formula shown",
 } as const;
 
 /** Absolute URL for a site path ("/" maps to the bare origin). */
