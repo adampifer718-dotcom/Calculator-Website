@@ -10,7 +10,7 @@ import { TrustBadges } from "@/components/ui/TrustBadges";
 import { LOCALE_INFO } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { getFormatter } from "@/lib/format";
-import { calculatorJsonLd, faqJsonLd } from "@/lib/structured-data";
+import { calculatorJsonLd, faqJsonLd, pageIds, webPageJsonLd } from "@/lib/structured-data";
 import { ConverterIcon } from "./ConverterIcon";
 import { ConverterWidget } from "./ConverterWidget";
 
@@ -286,8 +286,19 @@ export async function ConverterPage({ converter }: { converter: LocalizedConvert
           </aside>
         </div>
       </div>
+      <JsonLd
+        data={webPageJsonLd({
+          type: "WebPage",
+          path: href(path),
+          name: content.metaTitle,
+          description: content.metaDescription,
+          locale,
+          breadcrumb: true,
+          mainEntity: pageIds(href(path)).app,
+        })}
+      />
       <JsonLd data={calculatorJsonLd({ name: content.title, description: content.metaDescription, path: href(path), category: "UtilitiesApplication", locale })} />
-      {content.faqs.length > 0 ? <JsonLd data={faqJsonLd(content.faqs)} /> : null}
+      {content.faqs.length > 0 ? <JsonLd data={faqJsonLd(href(path), content.faqs)} /> : null}
     </div>
   );
 }

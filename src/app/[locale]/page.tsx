@@ -20,7 +20,7 @@ import { CURRENCY_CODES } from "@/lib/format";
 import { midSentence } from "@/lib/parse";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
+import { ORGANIZATION_ID, webPageJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await currentLocale();
@@ -347,8 +347,9 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
-      <JsonLd data={organizationJsonLd()} />
-      <JsonLd data={websiteJsonLd({ locale, path: href("/"), description: tm("siteDescription") })} />
+      <JsonLd
+        data={webPageJsonLd({ type: "WebPage", path: href("/"), name: tm("homeTitle", { site: SITE.name }), description: tm("siteDescription"), locale, about: ORGANIZATION_ID })}
+      />
     </>
   );
 }

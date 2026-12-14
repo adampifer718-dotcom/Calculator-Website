@@ -16,7 +16,7 @@ import { ConverterIcon } from "@/components/converters/ConverterIcon";
 import { CONVERTERS_PATH, convertersForLocale } from "@/converters/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { itemListJsonLd } from "@/lib/structured-data";
+import { itemListJsonLd, pageIds, webPageJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await currentLocale();
@@ -33,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CalculatorsPage() {
   const locale = await currentLocale();
   const t = await getTranslations("directory");
+  const tm = await getTranslations("meta");
   const tc = await getTranslations("common");
   const tu = await getTranslations("converters");
   const href = (path: string) => localizePath(locale, path);
@@ -67,7 +68,18 @@ export default async function CalculatorsPage() {
       <Suspense fallback={<DirectoryGroups groups={groups} />}>
         <SearchableDirectory entries={entries} categories={categories} collections={collections} />
       </Suspense>
-      <JsonLd data={itemListJsonLd(t("itemListName"), entries.map((e) => ({ name: e.title, href: e.href })))} />
+      <JsonLd
+        data={webPageJsonLd({
+          type: "CollectionPage",
+          path: href("/calculators"),
+          name: tm("directoryTitle"),
+          description: tm("directoryDescription", { count: searchEntriesFor(locale).length, site: SITE.name }),
+          locale,
+          breadcrumb: true,
+          mainEntity: pageIds(href("/calculators")).itemList,
+        })}
+      />
+      <JsonLd data={itemListJsonLd(href("/calculators"), t("itemListName"), entries.map((e) => ({ name: e.title, href: e.href })))} />
     </div>
   );
 }

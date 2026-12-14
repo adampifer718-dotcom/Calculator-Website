@@ -13,7 +13,7 @@ import { isLocale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { currentLocale } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
-import { itemListJsonLd } from "@/lib/structured-data";
+import { itemListJsonLd, pageIds, webPageJsonLd } from "@/lib/structured-data";
 
 /** Only categories with at least one calculator published in the language get a page. */
 export function generateStaticParams({ params }: { params: { locale: string } }) {
@@ -88,7 +88,18 @@ export default async function CategoryPage({ params }: PageProps<"/[locale]/cate
           </ul>
         </section>
       )}
-      <JsonLd data={itemListJsonLd(heading, calculators.map((c) => ({ name: c.content.title, href: href(calculatorPath(c.def.slug)) })))} />
+      <JsonLd
+        data={webPageJsonLd({
+          type: "CollectionPage",
+          path: href(categoryPath(category.slug)),
+          name: category.metaTitle,
+          description: category.metaDescription,
+          locale,
+          breadcrumb: true,
+          mainEntity: pageIds(href(categoryPath(category.slug))).itemList,
+        })}
+      />
+      <JsonLd data={itemListJsonLd(href(categoryPath(category.slug)), heading, calculators.map((c) => ({ name: c.content.title, href: href(calculatorPath(c.def.slug)) })))} />
     </div>
   );
 }

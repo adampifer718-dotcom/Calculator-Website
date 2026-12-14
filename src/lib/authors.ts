@@ -10,7 +10,13 @@
  * describe a tool as professionally reviewed unless that review took place.
  */
 export interface Author {
+  /** Stable slug for the structured-data @id, e.g. "ali-saif" → https://…/#ali-saif. */
+  id: string;
   name: string;
+  /** Job title in structured data (English, like the names). */
+  jobTitle: string;
+  /** Topics the person works on, for the Person knowsAbout property. */
+  knowsAbout?: readonly string[];
   /** Two letters shown in the avatar when there is no photo. */
   initials: string;
   /** Optional photo under /public, e.g. "/authors/ali-saif.jpg". */
@@ -32,13 +38,29 @@ export const AUTHOR_COMPANY = "Rankbrain";
 
 export const AUTHORS: readonly Author[] = [
   {
+    id: "muzammal-hussain",
     name: "Muzammal Hussain",
+    jobTitle: "Co-Founder",
     initials: "MH",
     url: "https://www.linkedin.com/in/muzammalhussain-bd",
     profiles: [{ network: "LinkedIn", url: "https://www.linkedin.com/in/muzammalhussain-bd" }],
   },
   {
+    id: "ali-saif",
     name: "Ali Saif",
+    jobTitle: "SEO Specialist and Co-Founder",
+    knowsAbout: [
+      "Search Engine Optimization",
+      "Technical SEO",
+      "Local SEO",
+      "Google Business Profile Optimization",
+      "AI SEO",
+      "Generative Engine Optimization",
+      "Answer Engine Optimization",
+      "Keyword Research",
+      "Content Strategy",
+      "Search Visibility",
+    ],
     initials: "AS",
     url: "https://www.linkedin.com/in/seo-specialist-ali-saif",
     profiles: [

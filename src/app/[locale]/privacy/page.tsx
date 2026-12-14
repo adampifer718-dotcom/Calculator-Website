@@ -8,6 +8,8 @@ import { currentLocale } from "@/i18n/server";
 import { PRIVACY_UPDATED } from "@/lib/privacy";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { webPageJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await currentLocale();
@@ -22,6 +24,7 @@ export default async function PrivacyPage() {
   const locale = await currentLocale();
   const t = await getTranslations("privacy");
   const tc = await getTranslations("common");
+  const tm = await getTranslations("meta");
   const href = (path: string) => localizePath(locale, path);
   const updated = new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(
     new Date(`${PRIVACY_UPDATED}T00:00:00Z`),
@@ -78,6 +81,9 @@ export default async function PrivacyPage() {
         </section>
         {SECTIONS.slice(1).map(section)}
       </div>
+      <JsonLd
+        data={webPageJsonLd({ type: "WebPage", path: href("/privacy"), name: tm("privacyTitle"), description: tm("privacyDescription", { site: SITE.name }), locale, breadcrumb: true })}
+      />
     </div>
   );
 }

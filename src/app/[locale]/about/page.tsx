@@ -7,6 +7,8 @@ import { localizePath } from "@/i18n/paths";
 import { currentLocale } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { webPageJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await currentLocale();
@@ -21,6 +23,7 @@ export default async function AboutPage() {
   const t = await getTranslations("about");
   const tc = await getTranslations("common");
   const tn = await getTranslations("notFound");
+  const tm = await getTranslations("meta");
   const href = (path: string) => localizePath(locale, path);
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
@@ -63,6 +66,9 @@ export default async function AboutPage() {
           </Link>
         </p>
       </div>
+      <JsonLd
+        data={webPageJsonLd({ type: "AboutPage", path: href("/about"), name: tm("aboutTitle"), description: tm("aboutDescription", { site: SITE.name }), locale, breadcrumb: true })}
+      />
     </div>
   );
 }

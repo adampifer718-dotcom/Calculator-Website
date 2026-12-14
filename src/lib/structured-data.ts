@@ -1,6 +1,29 @@
 import type { Locale } from "@/i18n/config";
-import { AUTHOR_COMPANY, AUTHORS } from "./authors";
+import { AUTHORS, type Author } from "./authors";
 import { absoluteUrl, SITE } from "./site";
+
+/*
+ * Structured data (schema.org JSON-LD). Entities that appear on many pages
+ * have stable @ids so search engines can join the blocks on a page:
+ *
+ *   site-wide (layout): Organization, WebSite, Person (one per author)
+ *   every page:         WebPage / CollectionPage / AboutPage → isPartOf WebSite
+ *   tool pages:         WebApplication (author → Person, publisher → Organization), FAQPage, HowTo
+ *   listing pages:      ItemList (mainEntity of the CollectionPage)
+ *   pages with a trail: BreadcrumbList (breadcrumb of the page)
+ */
+
+const CONTEXT = "https://schema.org";
+const HOME = `${absoluteUrl("/")}/`;
+export const ORGANIZATION_ID = `${HOME}#organization`;
+export const WEBSITE_ID = `${HOME}#website`;
+export const personId = (author: Author) => `${HOME}#${author.id}`;
+
+/** @id helpers for nodes that belong to one page (path is the public, localized path). */
+export const pageIds = (path: string) => {
+  const url = absoluteUrl(path);
+  return { url, page: `${url}#webpage`, breadcrumb: `${url}#breadcrumb`, itemList: `${url}#itemlist`, app: `${url}#app`, faq: `${url}#faq`, howTo: `${url}#howto` };
+};
 
 export interface Crumb {
   name: string;
@@ -8,10 +31,13 @@ export interface Crumb {
   href: string;
 }
 
+/** BreadcrumbList; its @id is derived from the last crumb (the current page). */
 export function breadcrumbJsonLd(crumbs: readonly Crumb[]) {
+  const current = crumbs[crumbs.length - 1];
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "BreadcrumbList",
+    ...(current ? { "@id": pageIds(current.href).breadcrumb } : {}),
     itemListElement: crumbs.map((crumb, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -21,41 +47,83 @@ export function breadcrumbJsonLd(crumbs: readonly Crumb[]) {
   };
 }
 
-const ORGANIZATION_ID = `${absoluteUrl("/")}#organization`;
-
-export function organizationJsonLd() {
+function personNode(author: Author) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": ORGANIZATION_ID,
-    name: SITE.name,
-    url: absoluteUrl("/"),
-    logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
-    founder: AUTHORS.map((author) => ({
-      "@type": "Person",
-      name: author.name,
-      ...(author.url ? { url: author.url } : {}),
-      ...(author.profiles?.length ? { sameAs: author.profiles.map((profile) => profile.url) } : {}),
-    })),
+    "@type": "Person",
+    "@id": personId(author),
+    name: author.name,
+    url: HOME,
+    jobTitle: author.jobTitle,
+    worksFor: { "@id": ORGANIZATION_ID },
+    ...(author.profiles?.length ? { sameAs: author.profiles.map((profile) => profile.url) } : {}),
+    ...(author.knowsAbout?.length ? { knowsAbout: author.knowsAbout } : {}),
   };
 }
 
-export function websiteJsonLd(options: { locale: Locale; path: string; description: string }) {
+/** Organization, WebSite and the authors, rendered once per page from the layout. */
+export function siteJsonLd(options: { locale: Locale; description: string }) {
   return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.name,
-    url: absoluteUrl(options.path),
+    "@context": CONTEXT,
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: SITE.name,
+        url: HOME,
+        logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
+        founder: AUTHORS.map((author) => ({ "@id": personId(author) })),
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE.name,
+        url: HOME,
+        description: options.description,
+        inLanguage: options.locale,
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+      ...AUTHORS.map(personNode),
+    ],
+  };
+}
+
+/** The page itself: WebPage, CollectionPage (listings) or AboutPage. */
+export function webPageJsonLd(options: {
+  type: "WebPage" | "CollectionPage" | "AboutPage";
+  /** Public, localized path. */
+  path: string;
+  name: string;
+  description: string;
+  locale: Locale;
+  /** Whether the page renders a BreadcrumbList. */
+  breadcrumb?: boolean;
+  /** @id of the page's main entity (an ItemList or WebApplication). */
+  mainEntity?: string;
+  /** @id the page is about (the homepage is about the Organization). */
+  about?: string;
+}) {
+  const ids = pageIds(options.path);
+  return {
+    "@context": CONTEXT,
+    "@type": options.type,
+    "@id": ids.page,
+    url: ids.url,
+    name: options.name,
     description: options.description,
     inLanguage: options.locale,
+    isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORGANIZATION_ID },
+    ...(options.breadcrumb ? { breadcrumb: { "@id": ids.breadcrumb } } : {}),
+    ...(options.mainEntity ? { mainEntity: { "@id": options.mainEntity } } : {}),
+    ...(options.about ? { about: { "@id": options.about } } : {}),
   };
 }
 
-export function faqJsonLd(faqs: readonly { question: string; answer: string }[]) {
+export function faqJsonLd(path: string, faqs: readonly { question: string; answer: string }[]) {
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "FAQPage",
+    "@id": pageIds(path).faq,
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -64,45 +132,47 @@ export function faqJsonLd(faqs: readonly { question: string; answer: string }[])
   };
 }
 
-export function howToJsonLd(options: { name: string; steps: readonly string[]; locale: Locale }) {
+export function howToJsonLd(options: { path: string; name: string; steps: readonly string[]; locale: Locale }) {
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "HowTo",
+    "@id": pageIds(options.path).howTo,
     name: options.name,
     inLanguage: options.locale,
     step: options.steps.map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
   };
 }
 
+/** WebApplication for one calculator or converter page. */
 export function calculatorJsonLd(options: { name: string; description: string; path: string; category: string; locale: Locale }) {
+  const ids = pageIds(options.path);
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "WebApplication",
+    "@id": ids.app,
     name: options.name,
     description: options.description,
-    url: absoluteUrl(options.path),
+    url: ids.url,
     applicationCategory: options.category,
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     inLanguage: options.locale,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    author: AUTHORS.map((author) => ({
-      "@type": "Person",
-      name: author.name,
-      jobTitle: "Co-founder",
-      worksFor: { "@type": "Organization", name: AUTHOR_COMPANY },
-      ...(author.url ? { url: author.url } : {}),
-      ...(author.profiles?.length ? { sameAs: author.profiles.map((profile) => profile.url) } : {}),
-    })),
+    author: AUTHORS.map((author) => ({ "@id": personId(author) })),
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: { "@id": ids.page },
   };
 }
 
-export function itemListJsonLd(name: string, items: readonly { name: string; href: string }[]) {
+/** ItemList of the tools on a listing page (path is the listing page's public path). */
+export function itemListJsonLd(path: string, name: string, items: readonly { name: string; href: string }[]) {
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "ItemList",
+    "@id": pageIds(path).itemList,
     name,
+    numberOfItems: items.length,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,

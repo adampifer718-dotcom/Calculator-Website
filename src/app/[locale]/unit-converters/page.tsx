@@ -15,7 +15,7 @@ import { CONVERTER_GROUPS } from "@/converters/types";
 import { localizePath } from "@/i18n/paths";
 import { currentLocale } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
-import { itemListJsonLd } from "@/lib/structured-data";
+import { itemListJsonLd, pageIds, webPageJsonLd } from "@/lib/structured-data";
 
 /** Everyday conversions shown as shortcuts at the top. */
 const POPULAR: readonly [string, string, string][] = [
@@ -210,7 +210,18 @@ export default async function UnitConvertersPage() {
           </p>
         </section>
       </div>
-      <JsonLd data={itemListJsonLd(t("title"), entries.map((e) => ({ name: e.title, href: e.href })))} />
+      <JsonLd
+        data={webPageJsonLd({
+          type: "CollectionPage",
+          path: href(CONVERTERS_PATH),
+          name: t("metaTitle"),
+          description: t("metaDescription", { count: convertersForLocale(locale).length }),
+          locale,
+          breadcrumb: true,
+          mainEntity: pageIds(href(CONVERTERS_PATH)).itemList,
+        })}
+      />
+      <JsonLd data={itemListJsonLd(href(CONVERTERS_PATH), t("title"), entries.map((e) => ({ name: e.title, href: e.href })))} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import { calculatorLocales, readyLocales } from "@/calculators/localize";
 import { CALCULATORS } from "@/calculators/registry";
 import { CookieBanner } from "@/components/consent/CookieBanner";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { LocaleSuggestion } from "@/components/layout/LocaleSuggestion";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -14,6 +15,7 @@ import { LOCALE_INFO, type Locale } from "@/i18n/config";
 import { converterKey } from "@/i18n/switch";
 import { layoutLocale } from "@/i18n/server";
 import { SHARE_IMAGE, SITE, SITE_INDEXABLE, SITE_URL } from "@/lib/site";
+import { siteJsonLd } from "@/lib/structured-data";
 import "../globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -68,6 +70,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const { dir } = LOCALE_INFO[locale];
   const messages = await getMessages();
   const t = await getTranslations("common");
+  const tm = await getTranslations("meta");
   // Which locales each calculator and converter page exists in, so the language selector never links to a missing page.
   const availability = Object.fromEntries([
     ...CALCULATORS.map((c) => [c.slug, calculatorLocales(c)]),
@@ -90,6 +93,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {children}
           </main>
           <SiteFooter locale={locale} availability={availability} />
+          <JsonLd data={siteJsonLd({ locale, description: tm("siteDescription") })} />
           <CookieBanner locale={locale} />
         </NextIntlClientProvider>
       </body>
