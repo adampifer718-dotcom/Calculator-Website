@@ -3,8 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { CONVERTERS_PATH, converterPath, relatedConverters, type LocalizedConverter } from "@/converters/catalog";
 import { convert, findUnitSpec } from "@/converters/engine";
 import { isLinear } from "@/converters/specs";
+import { AuthorBox } from "@/components/ui/AuthorBox";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { TrustBadges } from "@/components/ui/TrustBadges";
 import { LOCALE_INFO } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { getFormatter } from "@/lib/format";
@@ -75,6 +77,7 @@ export async function ConverterPage({ converter }: { converter: LocalizedConvert
             <div className="min-w-0">
               <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.025em] text-balance break-words hyphens-auto text-ink-900 sm:text-[2.6rem]">{content.title}</h1>
               <p className="mt-3 text-lg leading-relaxed text-neutral-600">{content.summary}</p>
+              <TrustBadges hasSources={(meta?.sources.length ?? 0) > 0} updated={updated} updatedIso={meta?.updated} />
             </div>
           </header>
         </div>
@@ -264,6 +267,7 @@ export async function ConverterPage({ converter }: { converter: LocalizedConvert
                 </ul>
               </section>
             )}
+            <AuthorBox locale={locale} />
           </article>
 
           <aside className="hidden lg:block">

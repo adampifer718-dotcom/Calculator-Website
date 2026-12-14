@@ -6,10 +6,12 @@ import type { CalculatorDefinition } from "@/calculators/framework/types";
 import { relatedFor, type LocalizedCalculator } from "@/calculators/localize";
 import { calculatorPath } from "@/calculators/registry";
 import { CalculatorWidget } from "@/calculators/widgets";
+import { AuthorBox } from "@/components/ui/AuthorBox";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CalculatorCard } from "@/components/ui/CalculatorCard";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { TrustBadges } from "@/components/ui/TrustBadges";
 import { LOCALE_INFO } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { categoryText, collectionText } from "@/i18n/taxonomy";
@@ -92,6 +94,7 @@ export async function CalculatorPage({ calculator: localized }: { calculator: Lo
           <div className="min-w-0">
           <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.025em] text-balance text-ink-900 sm:text-[2.6rem]">{content.title}</h1>
           <p className="mt-3 text-lg leading-relaxed text-neutral-600">{content.summary}</p>
+          <TrustBadges hasSources={calculator.sources.length > 0} updated={updated} updatedIso={calculator.updated} />
           {collections.length > 0 && (
             <ul aria-label={t("collections")} className="mt-4 flex flex-wrap gap-2">
               {collections.map((collection) => (
@@ -232,6 +235,7 @@ export async function CalculatorPage({ calculator: localized }: { calculator: Lo
                 </Link>
               </p>
             </section>
+            <AuthorBox locale={locale} />
             <p className="text-xs text-neutral-500">
               <time dateTime={calculator.updated}>{t("updated", { date: updated })}</time>
             </p>

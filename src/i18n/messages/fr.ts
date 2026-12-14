@@ -202,6 +202,17 @@ const fr: Messages = {
     checkInputsShort: "Vérifiez les champs signalés",
     seeDetails: "Voir le détail",
   },
+  trust: {
+    label: "Pourquoi vous pouvez faire confiance à cet outil",
+    free: "Gratuit, sans inscription",
+    private: "Fonctionne dans votre navigateur",
+    sources: "Formule et sources indiquées",
+    updated: "Mis à jour le {date}",
+    authorHeading: "Créé et maintenu par",
+    role: "Cofondateur, {company}",
+    bio: "Muzammal Hussain et Ali Saif sont frères et cofondateurs de {company}, une agence de marketing digital. Ils conçoivent et maintiennent les outils de ce site. Chaque page présente sa formule, ses hypothèses et des exemples résolus pour que vous puissiez vérifier le résultat vous-même.",
+    methodology: "Comment nous concevons nos outils",
+  },
   about: {
     title: "À propos et méthodologie",
     intro:

@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { AUTHOR_COMPANY, AUTHORS } from "./authors";
 import { absoluteUrl, SITE } from "./site";
 
 export interface Crumb {
@@ -44,6 +45,13 @@ export function calculatorJsonLd(options: { name: string; description: string; p
     isAccessibleForFree: true,
     inLanguage: options.locale,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: AUTHORS.map((author) => ({
+      "@type": "Person",
+      name: author.name,
+      jobTitle: "Co-founder",
+      worksFor: { "@type": "Organization", name: AUTHOR_COMPANY },
+      ...(author.url ? { url: author.url } : {}),
+    })),
   };
 }
 

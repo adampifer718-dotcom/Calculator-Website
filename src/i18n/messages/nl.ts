@@ -202,6 +202,17 @@ const nl: Messages = {
     checkInputsShort: "Controleer de gemarkeerde velden",
     seeDetails: "Details bekijken",
   },
+  trust: {
+    label: "Waarom u deze tool kunt vertrouwen",
+    free: "Gratis, zonder registratie",
+    private: "Werkt in uw browser",
+    sources: "Formule en bronnen vermeld",
+    updated: "Bijgewerkt op {date}",
+    authorHeading: "Gemaakt en onderhouden door",
+    role: "Medeoprichter, {company}",
+    bio: "Muzammal Hussain en Ali Saif zijn broers en de medeoprichters van {company}, een bureau voor digitale marketing. Zij maken en onderhouden de tools op deze site. Elke pagina toont de formule, aannames en uitgewerkte voorbeelden, zodat u de uitkomst zelf kunt controleren.",
+    methodology: "Hoe wij onze tools maken",
+  },
   about: {
     title: "Over ons en methode",
     intro:

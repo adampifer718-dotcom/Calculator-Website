@@ -204,6 +204,17 @@ const en = {
     checkInputsShort: "Check the highlighted inputs",
     seeDetails: "See details",
   },
+  trust: {
+    label: "Why you can trust this tool",
+    free: "Free, no sign-up",
+    private: "Runs in your browser",
+    sources: "Formula and sources shown",
+    updated: "Updated {date}",
+    authorHeading: "Created and maintained by",
+    role: "Co-founder, {company}",
+    bio: "Muzammal Hussain and Ali Saif are brothers and the co-founders of {company}, a digital marketing agency. They build and maintain the tools on this site. Every page shows its formula, assumptions and worked examples so you can check the result yourself.",
+    methodology: "How we build our tools",
+  },
   about: {
     title: "About & methodology",
     intro:

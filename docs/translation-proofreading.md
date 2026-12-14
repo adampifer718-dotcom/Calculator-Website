@@ -716,3 +716,12 @@ Every translation run was interrupted at least once by usage limits and resumed.
 - converters/html-entities: "escapen", "HTML-entiteiten", "tekenreferenties" — developer jargon choice
 - converters/json: "minificeren", "ongeëscapete stuurtekens", "escapereeks" — developer jargon choice
 - converters/word-count: "grafeemclusters" for grapheme clusters
+
+## Author box and trust badges (14 December 2026)
+
+New interface strings in the `trust` messages, translated into all eight languages. Native speakers should check the whole block; points to look at:
+
+- **Author names** stay in Latin script in every language (they are proper nouns). The Urdu and Arabic bios spell them in their own script (مزمل حسین / مزمل حسين, علی سیف / علي سيف). Confirm the spelling the founders prefer.
+- **"Co-founder"**: Urdu "شریک بانی", Arabic "شريك مؤسس", German "Mitgründer", Dutch "Medeoprichter". These are masculine forms, correct for both founders.
+- **"Runs in your browser"**: describes where the calculation happens. It must not be read as "works in any browser".
+- **"Formula and sources shown"**: shown only on pages that list sources. It must not suggest the sources were independently verified (see `docs/launch-checklist.md` section 3).
