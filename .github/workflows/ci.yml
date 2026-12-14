@@ -2,8 +2,17 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # The deploy branch (Hostinger builds the fork's copy of it) and a future main.
+    branches: [main, claude/magical-planck-oou76v]
   pull_request:
+
+# Least privilege: the job only reads the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:

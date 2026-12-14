@@ -34,6 +34,37 @@ if (process.argv.includes("build")) {
   if (problem) console.warn(`\n⚠ Site URL is ${SITE_URL}: ${problem}. Canonical URLs and the sitemap will use it.\n`);
 }
 
+// Security headers for every response. Pages are prerendered and contain inline
+// Next.js data scripts, so script-src needs 'unsafe-inline' (a nonce would force
+// per-request rendering). The policy still blocks every external script, style,
+// font, frame, connection and form target. `next dev` also needs 'unsafe-eval'.
+const isDev = process.argv.includes("dev");
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const SECURITY_HEADERS = [
+  // One day to start, without includeSubDomains. Raise to 31536000 (one year) once
+  // HTTPS is confirmed stable on the domain; add includeSubDomains only when every
+  // subdomain serves HTTPS.
+  { key: "Strict-Transport-Security", value: "max-age=86400" },
+  { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+];
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   cacheComponents: true,
@@ -45,6 +76,9 @@ const nextConfig = {
   experimental: {
     // 404 page for URLs that match no route at all (the root layout lives under [locale]).
     globalNotFound: true,
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
   async redirects() {
     return [
