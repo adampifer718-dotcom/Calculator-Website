@@ -16,6 +16,7 @@ import { CALCULATORS, calculatorPath } from "@/calculators/registry";
 import { CONVERTERS_PATH, converterLocales, converterPagesForLocale, converterPath } from "@/converters/catalog";
 import type { Locale } from "@/i18n/config";
 import { languageAlternates, localizePath } from "@/i18n/paths";
+import { PRIVACY_UPDATED } from "@/lib/privacy";
 import { absoluteUrl } from "@/lib/site";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -56,5 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(locale, CONVERTERS_PATH, locales, latest(converterPagesForLocale(locale).map((c) => c.meta?.updated ?? allUpdated)), "weekly", 0.9),
     ...converterPagesForLocale(locale).map((c) => entry(locale, converterPath(c.spec.slug), converterLocales(c.spec), c.meta?.updated ?? allUpdated, "monthly", 0.7)),
     entry(locale, "/about", locales, allUpdated, "yearly", 0.3),
+    entry(locale, "/privacy", locales, PRIVACY_UPDATED, "yearly", 0.2),
   ]);
 }

@@ -5,6 +5,7 @@ import { collectionPath } from "@/calculators/collections";
 import { calculatorsForLocale, categoriesFor, collectionsFor, readyLocales } from "@/calculators/localize";
 import type { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Wordmark } from "./Logo";
 
@@ -16,6 +17,8 @@ export async function SiteFooter({ locale, availability }: { locale: Locale; ava
   const tc = await getTranslations("common");
   const tl = await getTranslations("language");
   const tu = await getTranslations("converters");
+  const tp = await getTranslations("privacy");
+  const tk = await getTranslations("cookies");
   const categories = categoriesFor(locale);
   const collections = collectionsFor(locale);
   return (
@@ -41,6 +44,14 @@ export async function SiteFooter({ locale, availability }: { locale: Locale; ava
               <Link href={localizePath(locale, "/about")} className={LINK}>
                 {tc("aboutMethodology")}
               </Link>
+            </li>
+            <li>
+              <Link href={localizePath(locale, "/privacy")} className={LINK}>
+                {tp("nav")}
+              </Link>
+            </li>
+            <li>
+              <CookieSettingsButton label={tk("settings")} className={LINK} />
             </li>
           </ul>
           <div className="mt-6">

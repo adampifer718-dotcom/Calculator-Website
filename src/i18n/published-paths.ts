@@ -6,7 +6,7 @@ import { CONVERTERS_PATH, converterPagesForLocale, converterPath } from "@/conve
 import { localizePath } from "./paths";
 
 /** Unlocalized page paths that exist in every published language. */
-const FIXED_PATHS = ["/", "/calculators", CONVERTERS_PATH, "/about"] as const;
+const FIXED_PATHS = ["/", "/calculators", CONVERTERS_PATH, "/about", "/privacy"] as const;
 
 /**
  * Every public page path that exists, per language: "/", "/es/calculators",

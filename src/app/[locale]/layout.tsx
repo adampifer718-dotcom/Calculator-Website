@@ -4,6 +4,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import { calculatorLocales, readyLocales } from "@/calculators/localize";
 import { CALCULATORS } from "@/calculators/registry";
+import { CookieBanner } from "@/components/consent/CookieBanner";
 import { LocaleSuggestion } from "@/components/layout/LocaleSuggestion";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -89,6 +90,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {children}
           </main>
           <SiteFooter locale={locale} availability={availability} />
+          <CookieBanner locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LOCALE_INFO, LOCALE_SUGGESTION, isLocale, type Locale } from "@/i18n/config";
 import { equivalentPath, rememberLocale, rememberedLocale } from "@/i18n/switch";
+import { CONSENT_CHANGE_EVENT, readConsent } from "@/lib/consent";
 
 const DISMISS_KEY = "calcnest:locale-suggestion-dismissed";
 
@@ -23,8 +24,15 @@ export function LocaleSuggestion({
 }) {
   const pathname = usePathname();
   const [suggested, setSuggested] = useState<Locale | null>(null);
+  const [consentGiven, setConsentGiven] = useState(false);
 
   useEffect(() => {
+    // One bottom bar at a time: wait until the cookie banner has been answered.
+    if (readConsent() === null) {
+      const retry = () => setConsentGiven(true);
+      window.addEventListener(CONSENT_CHANGE_EVENT, retry, { once: true });
+      return () => window.removeEventListener(CONSENT_CHANGE_EVENT, retry);
+    }
     let dismissed = false;
     try {
       dismissed = window.localStorage.getItem(DISMISS_KEY) === "1";
@@ -39,7 +47,7 @@ export function LocaleSuggestion({
     if (!equivalentPath(pathname, preferred, availability).exists) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser-only preferences after hydration
     setSuggested(preferred);
-  }, [locale, pathname, availability, readyLocales]);
+  }, [locale, pathname, availability, readyLocales, consentGiven]);
 
   if (!suggested) return null;
   const text = LOCALE_SUGGESTION[suggested];
