@@ -5,7 +5,7 @@ import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"], display: "swap" });
 
-export const metadata: Metadata = { title: "Page not found | HourlyToSalaryCalculator.net", robots: { index: false } };
+export const metadata: Metadata = { title: "Page not found | HourlyToSalaryCalculator.net", robots: { index: false }, referrer: "strict-origin-when-cross-origin" };
 
 /** Fallback for URLs outside every language segment (for example an unknown locale prefix with a file extension). */
 export default function GlobalNotFound() {

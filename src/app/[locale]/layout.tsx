@@ -47,6 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", siteName: SITE.name, locale: LOCALE_INFO[locale].og },
     twitter: { card: "summary" },
     formatDetection: { telephone: false },
+    // Hostinger's CDN rewrites the Referrer-Policy header, so set the policy in the page too.
+    referrer: "strict-origin-when-cross-origin",
     // Vercel preview deployments must never be indexed (their canonicals point to production).
     ...(SITE_INDEXABLE ? {} : { robots: { index: false, follow: false } }),
   };
