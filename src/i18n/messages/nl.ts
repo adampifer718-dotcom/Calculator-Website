@@ -214,6 +214,7 @@ const nl: Messages = {
     role: "Medeoprichter, {company}",
     bio: "Muzammal Hussain en Ali Saif zijn broers en de medeoprichters van {company}, een bureau voor digitale marketing. Zij maken en onderhouden de tools op deze site. Elke pagina toont de formule, aannames en uitgewerkte voorbeelden, zodat u de uitkomst zelf kunt controleren.",
     methodology: "Hoe wij onze tools maken",
+    profileLink: "{name} op {network}",
   },
   cookies: {
     label: "Cookiemelding",

@@ -214,6 +214,7 @@ const es: Messages = {
     role: "Cofundador, {company}",
     bio: "Muzammal Hussain y Ali Saif son hermanos y cofundadores de {company}, una agencia de marketing digital. Crean y mantienen las herramientas de este sitio. Cada página muestra su fórmula, sus supuestos y ejemplos resueltos para que pueda comprobar el resultado usted mismo.",
     methodology: "Cómo creamos nuestras herramientas",
+    profileLink: "{name} en {network}",
   },
   cookies: {
     label: "Aviso de cookies",

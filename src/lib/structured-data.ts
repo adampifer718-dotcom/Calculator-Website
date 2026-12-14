@@ -31,7 +31,12 @@ export function organizationJsonLd() {
     name: SITE.name,
     url: absoluteUrl("/"),
     logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
-    founder: AUTHORS.map((author) => ({ "@type": "Person", name: author.name })),
+    founder: AUTHORS.map((author) => ({
+      "@type": "Person",
+      name: author.name,
+      ...(author.url ? { url: author.url } : {}),
+      ...(author.profiles?.length ? { sameAs: author.profiles.map((profile) => profile.url) } : {}),
+    })),
   };
 }
 
@@ -88,6 +93,7 @@ export function calculatorJsonLd(options: { name: string; description: string; p
       jobTitle: "Co-founder",
       worksFor: { "@type": "Organization", name: AUTHOR_COMPANY },
       ...(author.url ? { url: author.url } : {}),
+      ...(author.profiles?.length ? { sameAs: author.profiles.map((profile) => profile.url) } : {}),
     })),
   };
 }

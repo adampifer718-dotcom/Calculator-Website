@@ -216,6 +216,7 @@ const en = {
     role: "Co-founder, {company}",
     bio: "Muzammal Hussain and Ali Saif are brothers and the co-founders of {company}, a digital marketing agency. They build and maintain the tools on this site. Every page shows its formula, assumptions and worked examples so you can check the result yourself.",
     methodology: "How we build our tools",
+    profileLink: "{name} on {network}",
   },
   cookies: {
     label: "Cookie notice",

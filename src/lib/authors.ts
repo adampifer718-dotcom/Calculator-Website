@@ -15,13 +15,37 @@ export interface Author {
   initials: string;
   /** Optional photo under /public, e.g. "/authors/ali-saif.jpg". */
   image?: string;
-  /** Optional public profile (e.g. LinkedIn), linked from the name. */
+  /** Main public profile (LinkedIn), linked from the name. */
   url?: string;
+  /** Public social profiles, shown as icon links and listed as sameAs in structured data. */
+  profiles?: readonly AuthorProfile[];
+}
+
+export type SocialNetwork = "LinkedIn" | "Facebook" | "Instagram" | "Pinterest";
+
+export interface AuthorProfile {
+  network: SocialNetwork;
+  url: string;
 }
 
 export const AUTHOR_COMPANY = "Rankbrain";
 
 export const AUTHORS: readonly Author[] = [
-  { name: "Muzammal Hussain", initials: "MH" },
-  { name: "Ali Saif", initials: "AS" },
+  {
+    name: "Muzammal Hussain",
+    initials: "MH",
+    url: "https://www.linkedin.com/in/muzammalhussain-bd",
+    profiles: [{ network: "LinkedIn", url: "https://www.linkedin.com/in/muzammalhussain-bd" }],
+  },
+  {
+    name: "Ali Saif",
+    initials: "AS",
+    url: "https://www.linkedin.com/in/seo-specialist-ali-saif",
+    profiles: [
+      { network: "LinkedIn", url: "https://www.linkedin.com/in/seo-specialist-ali-saif" },
+      { network: "Facebook", url: "https://www.facebook.com/saifali.seo" },
+      { network: "Instagram", url: "https://www.instagram.com/aliseo_consultant" },
+      { network: "Pinterest", url: "https://www.pinterest.com/alisaifullah6004/" },
+    ],
+  },
 ];

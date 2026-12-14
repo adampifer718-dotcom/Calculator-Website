@@ -243,6 +243,7 @@ const de: Messages = {
     role: "Mitgründer, {company}",
     bio: "Muzammal Hussain und Ali Saif sind Brüder und die Mitgründer von {company}, einer Agentur für digitales Marketing. Sie entwickeln und pflegen die Tools dieser Website. Jede Seite zeigt ihre Formel, Annahmen und Rechenbeispiele, damit Sie das Ergebnis selbst prüfen können.",
     methodology: "Wie wir unsere Tools entwickeln",
+    profileLink: "{name} auf {network}",
   },
   cookies: {
     label: "Cookie-Hinweis",

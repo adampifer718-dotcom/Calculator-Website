@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { AUTHOR_COMPANY, AUTHORS } from "@/lib/authors";
+import { SocialIcon } from "./SocialIcon";
 
 /** "Created and maintained by" box at the end of every tool page. */
 export async function AuthorBox({ locale }: { locale: Locale }) {
@@ -34,6 +35,23 @@ export async function AuthorBox({ locale }: { locale: Locale }) {
                 )}
               </span>
               <span className="block text-sm text-neutral-600">{t("role", { company: AUTHOR_COMPANY })}</span>
+              {author.profiles?.length ? (
+                <span className="mt-1.5 flex flex-wrap gap-1.5">
+                  {author.profiles.map((profile) => (
+                    <a
+                      key={profile.url}
+                      href={profile.url}
+                      rel="noopener noreferrer me"
+                      target="_blank"
+                      aria-label={t("profileLink", { name: author.name, network: profile.network })}
+                      title={profile.network}
+                      className="focus-ring grid size-8 place-items-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-100 hover:text-brand-800"
+                    >
+                      <SocialIcon network={profile.network} />
+                    </a>
+                  ))}
+                </span>
+              ) : null}
             </span>
           </li>
         ))}
