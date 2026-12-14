@@ -1,0 +1,56 @@
+name: Sync fork
+
+# Keeps the deploy fork (mikekayne06-stack/Calculator-Website, which Hostinger
+# builds from) an exact copy of the deploy branch in the original repository
+# (adampifer718-dotcom/Calculator-Website). Does nothing in the original.
+#
+# Fast-forward only: if the fork ever has commits the original lacks, the job
+# fails instead of creating a merge commit.
+#
+# Limitation: GITHUB_TOKEN may not change files in .github/workflows. When an
+# upstream commit changes a workflow file, this job fails and that one update
+# needs a manual "Sync fork" on GitHub; later syncs run automatically again.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-fork
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'mikekayne06-stack/Calculator-Website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      FORK: mikekayne06-stack/Calculator-Website
+      UPSTREAM_OWNER: adampifer718-dotcom
+      BRANCH: claude/magical-planck-oou76v
+    steps:
+      - name: Check the fork has no commits of its own
+        run: |
+          ahead=$(gh api "repos/$FORK/compare/$UPSTREAM_OWNER:$BRANCH...$BRANCH" --jq .ahead_by)
+          echo "Fork commits not in upstream: $ahead"
+          if [ "$ahead" != "0" ]; then
+            echo "::error::The fork's $BRANCH has $ahead commit(s) that the original does not. Not syncing, to avoid a merge commit."
+            exit 1
+          fi
+      - name: Fast-forward the fork from upstream
+        run: |
+          gh api -X POST "repos/$FORK/merge-upstream" -f branch="$BRANCH" > result.json || {
+            echo "::error::Sync failed. If the new upstream commits change a file in .github/workflows, run Sync fork once by hand on GitHub."
+            exit 1
+          }
+          cat result.json
+          type=$(jq -r .merge_type result.json)
+          if [ "$type" != "fast-forward" ] && [ "$type" != "none" ]; then
+            echo "::error::Unexpected merge type: $type"
+            exit 1
+          fi
